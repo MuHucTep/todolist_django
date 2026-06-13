@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Task Board</title>
+</head>
+<body>
+    <header>
+        <h1>Task Board</h1>
+    </header>
+    <div class="add_task container">
+        <form action="/add/" method="post">
+            {% csrf_token %}
+            <input type="text" placeholder="Task Title" name="title" required>
+            <input type="text" placeholder="Task Description" name="description">
+            <input type="submit" value="Add Task" name="add_task_btn">
+        </form>
+    </div>
+    <div class="tasks container">
+        <ul>
+            <li>
+                <p>ID</p>
+                <p>Title</p>
+                <p>Description</p>
+                <p></p>
+            </li>
+            {% for task in tasks %}
+            <li>
+                <p>{{ forloop.counter }}</p>
+                <p>{{ task.title }}</p>
+                <p>{{ task.description }}</p>
+                <form action="/delete/{{ task.id }}" method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="submit" value="Delete" class="delete-btn">
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

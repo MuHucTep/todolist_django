@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+body {
+    background-color: rgb(245, 245, 245);
+    margin: 0;
+    padding: 0;
+    font-family: 'Rubik', sans-serif;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+
+}
+.container {
+    display: flex;
+    width: 70%;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 3px 3px rgba(0,0,0,0.1);
+}
+.add_task {
+    display: grid;
+    grid-template-columns: 2fr 4fr 1fr;
+    gap: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    box-sizing: border-box;
+}
+
+.add_task input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.add_task input[type="submit"] {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.add_task input[type="submit"]:hover {
+    transform: translateY(-1px);
+    background-color: #555;
+}
+
+.add_task input[type="submit"]:active {
+    transform: translateY(0px);
+    background-color: #333;
+}
+
+.add_task form {
+    display: contents;
+}
+
+.tasks ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.tasks li {
+    display: grid;
+    grid-template-columns: 50px 1fr 2fr 100px; 
+    gap: 10px;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+}
+
+.tasks li:first-child {
+    font-weight: bold;
+    background-color: #f9f9f9;
+    border-bottom: 2px solid #ddd;
+}
+
+.tasks li p {
+    margin: 0;
+    word-break: break-word;
+}
+
+.delete-btn {
+    border: none;
+    color: red;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.delete-btn:hover {
+    color: rgb(200, 0, 0);
+    transform: translateY(-1px);
+}
+
+.delete-btn:active {
+    color: darkred;
+    transform: translateY(0px);
+}
